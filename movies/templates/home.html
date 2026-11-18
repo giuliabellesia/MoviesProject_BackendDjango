@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benvenuta!</title>
+</head>
+<body>
+    <main>
+        <h1>Benvenuta!</h1>
+        <form method="post" action="{% url 'social:begin' 'google-oauth2' %}">
+            {% csrf_token %}
+            <button class="nav-link" type="submit">
+                Login with Google
+            </button>
+        </form>
+    </main>
+</body>
+</html>
