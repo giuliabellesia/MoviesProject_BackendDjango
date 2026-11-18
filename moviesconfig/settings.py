@@ -62,7 +62,7 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'moviesconfig.urls'
-LOGIN_REDIRECT_URL = '/api/v1/'
+#LOGIN_REDIRECT_URL = '/api/v1/'
 
 TEMPLATES = [
     {
@@ -109,7 +109,7 @@ SOCIAL_AUTH_GOOGLE_OAUTH2_SCOPE = [
     'https://www.googleapis.com/auth/userinfo.profile',
 ]
 
-#LOGIN_REDIRECT_URL = 
+LOGIN_REDIRECT_URL = "/" #porta a pag home post login
 
 SPECTACULAR_SETTINGS = {
     "TITLE" : "BLOG API PROJECT",
