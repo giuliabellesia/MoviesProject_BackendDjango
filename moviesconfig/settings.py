@@ -103,12 +103,7 @@ AUTHENTICATION_BACKENDS = (
     'social_core.backends.google.GoogleOAuth2',
 )
 
-SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = '494621413405-0al53eantpmvcnqcmhascd8br6hiloa9.apps.googleusercontent.com'
-#SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = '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'
-SOCIAL_AUTH_GOOGLE_OAUTH2_SCOPE = [
-    'https://www.googleapis.com/auth/userinfo.email',
-    'https://www.googleapis.com/auth/userinfo.profile',
-]
+
 
 LOGIN_REDIRECT_URL = "/" #porta a pag home post login
 
