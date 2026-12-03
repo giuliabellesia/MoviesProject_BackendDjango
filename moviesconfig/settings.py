@@ -92,7 +92,7 @@ WSGI_APPLICATION = 'moviesconfig.wsgi.application'
 
 REST_FRAMEWORK = {
     "DEFAULT_PERMISSION_CLASSES": [
-        'rest_framework.permissions.IsAuthenticated',
+        'rest_framework.permissions.AllowAny', #IsAuthenticated',
     ],
     "DEFAULT_AUTHENTICATION_CLASSES":[
         'rest_framework.authentication.SessionAuthentication',
@@ -126,9 +126,9 @@ SPECTACULAR_SETTINGS = {
 
 AUTH_USER_MODEL = 'my_auth_app.MyCustomUser'
 
-CORS_ORIGIN_WHITELIST = [
+CORS_ORIGIN_WHITELIST = [ #CORS_ALLOWED_ORIGINS
  'http://localhost:8000', #default django
- 'http://localhost:4200', #CORS_ALLOWED_ORIGINS, default Angular direi
+ 'http://localhost:4200', #default Angular 
  'http://localhost:3000', #default react
 ]
 
