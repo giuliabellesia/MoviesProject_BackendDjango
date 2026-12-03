@@ -106,21 +106,22 @@ REST_FRAMEWORK = {
 
 AUTHENTICATION_BACKENDS = (
     'drf_social_oauth2.backends.DjangoOAuth2',
-    #NeededtologinbyusernameinDjangoadmin,
+    #Needed to login by username in Django admin,
     #regardlessof`allauth`
     'django.contrib.auth.backends.ModelBackend',
     'social_core.backends.google.GoogleOAuth2',
-    #`allauth`specificauthenticationmethods
-    #suchasloginbyemail
+    #`allauth`specific authentication methods
+    #such as login by email
     'allauth.account.auth_backends.AuthenticationBackend',
 )
 
 LOGIN_REDIRECT_URL = "/" #porta a pag home post login
 
 SPECTACULAR_SETTINGS = {
-    "TITLE" : "BLOG API PROJECT",
-    "DESCRIPTION" : "A SIMPLE BLOG WITH DRF",
-    "VERSION" : "1.0.0"
+    "TITLE" : "Movies Project",
+    "DESCRIPTION" : "My ITS Movies Project",
+    "VERSION" : "1.0.0",
+    "SERVE_INCLUDE_SCHEMA" : False
 }
 
 AUTH_USER_MODEL = 'my_auth_app.MyCustomUser'
