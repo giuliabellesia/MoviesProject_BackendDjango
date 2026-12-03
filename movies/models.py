@@ -15,6 +15,7 @@ class StreamingChannel(models.Model): #messo sopra così posso usarlo nella fore
         return self.name
     
 class Movie(models.Model):
+    #modello del db con i campi owner, title, sub, etc che descrivono un film
     owner=models.ForeignKey(
             USER,
             on_delete=models.PROTECT,

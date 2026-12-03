@@ -90,6 +90,7 @@ REST_FRAMEWORK = {
     ],
     "DEFAULT_AUTHENTICATION_CLASSES":[
         'rest_framework.authentication.SessionAuthentication',
+        #'rest_framework.authentication.BasicAuthentication',
         'rest_framework.authentication.TokenAuthentication',
         'oauth2_provider.contrib.rest_framework.OAuth2Authentication',
         'drf_social_oauth2.authentication.SocialAuthentication',
@@ -104,7 +105,6 @@ AUTHENTICATION_BACKENDS = (
 )
 
 
-
 LOGIN_REDIRECT_URL = "/" #porta a pag home post login
 
 SPECTACULAR_SETTINGS = {
@@ -113,10 +113,12 @@ SPECTACULAR_SETTINGS = {
     "VERSION" : "1.0.0"
 }
 
-#AUTH_USER_MODEL = 'my_auth_app.MyCustomUser' come utente usa utente in app ==> ma noi non abbiamo
+AUTH_USER_MODEL = 'my_auth_app.MyCustomUser' 
+#come utente usa utente in app ==> ma noi non abbiamo
 
 CORS_ORIGIN_WHITELIST = [
  'http://localhost:8000', #default django
+ 'http://localhost:4200', #CORS_ALLOWED_ORIGINS
  'http://localhost:3000', #default react
 ]
 

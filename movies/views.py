@@ -2,7 +2,7 @@ from django.shortcuts import render
 from rest_framework import generics, viewsets
 from .models import Movie, StreamingChannel
 from .serializers import MovieSerializer, StreamingSerializer
-from .permissions import IsAdminOrReadOnly
+from .permissions import IsAdminOrReadOnly, IsOwnerOrReadOnly
 
 # Create your views here.
 class ListMovie(generics.ListAPIView):
@@ -16,9 +16,10 @@ class DetailMovie(generics.RetrieveAPIView):
 class MovieViewSet(viewsets.ModelViewSet):
     queryset = Movie.objects.all()
     serializer_class = MovieSerializer
-    permission_classes = (IsAdminOrReadOnly,)
+    permission_classes = (IsOwnerOrReadOnly,)
 
-    def perform_create(self, serializer):
+    def perform_create(self, serializer): 
+        #automatizziamo compilaz del campo owner nel model.py
         serializer.save(owner=self.request.user)
 
 class StreamingChannelViewSet(viewsets.ModelViewSet):
