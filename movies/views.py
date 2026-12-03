@@ -16,7 +16,7 @@ class DetailMovie(generics.RetrieveAPIView):
 class MovieViewSet(viewsets.ModelViewSet):
     queryset = Movie.objects.all()
     serializer_class = MovieSerializer
-    permission_classes = (IsOwnerOrReadOnly,)
+    permission_classes = (IsAdminOrReadOnly,)
 
     def perform_create(self, serializer): 
         #automatizziamo compilaz del campo owner nel model.py
@@ -29,4 +29,5 @@ class StreamingChannelViewSet(viewsets.ModelViewSet):
     
 
 #def perform_create(self, serializer): #no pk non ancora associato a utente
+    #defautl_user=get_user_model().object.first()
  #   serializer.save(owner=self.request.user)

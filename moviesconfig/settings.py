@@ -41,9 +41,14 @@ INSTALLED_APPS = [
     'rest_framework',
     'api.apps.ApiConfig',
     'rest_framework.authtoken',
+    'my_auth_app.apps.MyAuthAppConfig',
     'movies.apps.MoviesConfig', 
     'corsheaders',
     'dj_rest_auth',
+    'dj_rest_auth.registration',
+    'allauth',
+    'allauth.account',
+    'allauth.socialaccount',
     'drf_spectacular',
 
     'oauth2_provider',
@@ -60,6 +65,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'allauth.account.middleware.AccountMiddleware',
 ]
 
 ROOT_URLCONF = 'moviesconfig.urls'
@@ -100,10 +106,14 @@ REST_FRAMEWORK = {
 
 AUTHENTICATION_BACKENDS = (
     'drf_social_oauth2.backends.DjangoOAuth2',
+    #NeededtologinbyusernameinDjangoadmin,
+    #regardlessof`allauth`
     'django.contrib.auth.backends.ModelBackend',
     'social_core.backends.google.GoogleOAuth2',
+    #`allauth`specificauthenticationmethods
+    #suchasloginbyemail
+    'allauth.account.auth_backends.AuthenticationBackend',
 )
-
 
 LOGIN_REDIRECT_URL = "/" #porta a pag home post login
 
@@ -113,12 +123,11 @@ SPECTACULAR_SETTINGS = {
     "VERSION" : "1.0.0"
 }
 
-AUTH_USER_MODEL = 'my_auth_app.MyCustomUser' 
-#come utente usa utente in app ==> ma noi non abbiamo
+AUTH_USER_MODEL = 'my_auth_app.MyCustomUser'
 
 CORS_ORIGIN_WHITELIST = [
  'http://localhost:8000', #default django
- 'http://localhost:4200', #CORS_ALLOWED_ORIGINS
+ 'http://localhost:4200', #CORS_ALLOWED_ORIGINS, default Angular direi
  'http://localhost:3000', #default react
 ]
 
