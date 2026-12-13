@@ -115,7 +115,7 @@ AUTHENTICATION_BACKENDS = (
     'allauth.account.auth_backends.AuthenticationBackend',
 )
 
-LOGIN_REDIRECT_URL = "/" #porta a pag home post login
+LOGIN_REDIRECT_URL = "/admin/" #porta a pag home post login
 
 SPECTACULAR_SETTINGS = {
     "TITLE" : "Movies Project",
@@ -162,6 +162,8 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = os.environ["SOCIAL_AUTH_GOOGLE_OAUTH2_KEY"] 
+SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = os.environ["SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET"] 
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
