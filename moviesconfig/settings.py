@@ -115,7 +115,7 @@ AUTHENTICATION_BACKENDS = (
     'allauth.account.auth_backends.AuthenticationBackend',
 )
 
-LOGIN_REDIRECT_URL = "/admin/" #porta a pag home post login
+LOGIN_REDIRECT_URL = "/api/v1/" #porta a pag home post login
 
 SPECTACULAR_SETTINGS = {
     "TITLE" : "Movies Project",
